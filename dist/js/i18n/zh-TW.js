@@ -1,3 +1,57 @@
-/*! Select2 4.1.0-rc.0 | https://github.com/select2/select2/blob/master/LICENSE.md */
+/*! Select2 4.1.0-rc.0 | https://github.com/select2/select2/blob/master/LICENSE.md */(function () {
+  // Restore the Select2 AMD loader so it can be used
+  // Needed mostly in the language files, where the loader is not inserted
+  if (jQuery && jQuery.fn && jQuery.fn.select2 && jQuery.fn.select2.amd) {
+    var S2 = jQuery.fn.select2.amd;
+  }
 
-!function(){if(jQuery&&jQuery.fn&&jQuery.fn.select2&&jQuery.fn.select2.amd)var n=jQuery.fn.select2.amd;n.define("select2/i18n/zh-TW",[],function(){return{inputTooLong:function(n){return"請刪掉"+(n.input.length-n.maximum)+"個字元"},inputTooShort:function(n){return"請再輸入"+(n.minimum-n.input.length)+"個字元"},loadingMore:function(){return"載入中…"},maximumSelected:function(n){return"你只能選擇最多"+n.maximum+"項"},noResults:function(){return"沒有找到相符的項目"},searching:function(){return"搜尋中…"},removeAllItems:function(){return"刪除所有項目"}}}),n.define,n.require}();
+(function (global, factory) {
+  typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory() :
+  typeof define === 'function' && define.amd ? define(factory) :
+  (global = typeof globalThis !== 'undefined' ? globalThis : global || self, global.Select2I18nzhTW = factory());
+})(this, (function () { 'use strict';
+
+  // Chinese (Traditional)
+    var zhTW = {
+      inputTooLong: function (args) {
+        var overChars = args.input.length - args.maximum;
+
+        var message = '請刪掉' + overChars + '個字元';
+
+        return message;
+      },
+      inputTooShort: function (args) {
+        var remainingChars = args.minimum - args.input.length;
+
+        var message = '請再輸入' + remainingChars + '個字元';
+
+        return message;
+      },
+      loadingMore: function () {
+        return '載入中…';
+      },
+      maximumSelected: function (args) {
+        var message = '你只能選擇最多' + args.maximum + '項';
+
+        return message;
+      },
+      noResults: function () {
+        return '沒有找到相符的項目';
+      },
+      searching: function () {
+        return '搜尋中…';
+      },
+      removeAllItems: function () {     
+        return '刪除所有項目';
+      }
+    };
+
+  return zhTW;
+
+}));
+  // Return the AMD loader configuration so it can be used outside of this file
+  return {
+    define: S2.define,
+    require: S2.require
+  };
+}());

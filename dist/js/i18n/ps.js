@@ -1,3 +1,68 @@
-/*! Select2 4.1.0-rc.0 | https://github.com/select2/select2/blob/master/LICENSE.md */
+/*! Select2 4.1.0-rc.0 | https://github.com/select2/select2/blob/master/LICENSE.md */(function () {
+  // Restore the Select2 AMD loader so it can be used
+  // Needed mostly in the language files, where the loader is not inserted
+  if (jQuery && jQuery.fn && jQuery.fn.select2 && jQuery.fn.select2.amd) {
+    var S2 = jQuery.fn.select2.amd;
+  }
 
-!function(){if(jQuery&&jQuery.fn&&jQuery.fn.select2&&jQuery.fn.select2.amd)var n=jQuery.fn.select2.amd;n.define("select2/i18n/ps",[],function(){return{errorLoading:function(){return"پايلي نه سي ترلاسه کېدای"},inputTooLong:function(n){var e=n.input.length-n.maximum,r="د مهربانۍ لمخي "+e+" توری ړنګ کړئ";return 1!=e&&(r=r.replace("توری","توري")),r},inputTooShort:function(n){return"لږ تر لږه "+(n.minimum-n.input.length)+" يا ډېر توري وليکئ"},loadingMore:function(){return"نوري پايلي ترلاسه کيږي..."},maximumSelected:function(n){var e="تاسو يوازي "+n.maximum+" قلم په نښه کولای سی";return 1!=n.maximum&&(e=e.replace("قلم","قلمونه")),e},noResults:function(){return"پايلي و نه موندل سوې"},searching:function(){return"لټول کيږي..."},removeAllItems:function(){return"ټول توکي لرې کړئ"}}}),n.define,n.require}();
+(function (global, factory) {
+  typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory() :
+  typeof define === 'function' && define.amd ? define(factory) :
+  (global = typeof globalThis !== 'undefined' ? globalThis : global || self, global.Select2I18nps = factory());
+})(this, (function () { 'use strict';
+
+  // Pashto (پښتو)
+    var ps = {
+      errorLoading: function () {
+        return 'پايلي نه سي ترلاسه کېدای';
+      },
+      inputTooLong: function (args) {
+        var overChars = args.input.length - args.maximum;
+
+        var message = 'د مهربانۍ لمخي ' + overChars + ' توری ړنګ کړئ';
+
+        if (overChars != 1) {
+          message = message.replace('توری', 'توري');
+        }
+
+        return message;
+      },
+      inputTooShort: function (args) {
+        var remainingChars = args.minimum - args.input.length;
+
+        var message = 'لږ تر لږه ' + remainingChars + ' يا ډېر توري وليکئ';
+
+        return message;
+      },
+      loadingMore: function () {
+        return 'نوري پايلي ترلاسه کيږي...';
+      },
+      maximumSelected: function (args) {
+        var message = 'تاسو يوازي ' + args.maximum + ' قلم په نښه کولای سی';
+
+        if (args.maximum != 1) {
+          message = message.replace('قلم', 'قلمونه');
+        }
+
+        return message;
+      },
+      noResults: function () {
+        return 'پايلي و نه موندل سوې';
+      },
+      searching: function () {
+        return 'لټول کيږي...';
+      },
+      removeAllItems: function () {
+        return 'ټول توکي لرې کړئ';
+      }
+    };
+
+  return ps;
+
+}));
+  // Return the AMD loader configuration so it can be used outside of this file
+  return {
+    define: S2.define,
+    require: S2.require
+  };
+}());
